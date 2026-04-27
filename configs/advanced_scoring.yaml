@@ -1,0 +1,48 @@
+project:
+  name: PathFold_AdvancedScoring
+  output_dir: results/advanced_scoring
+
+data:
+  complexes_file: benchmarks/complexes.tsv
+
+scoring:
+  enable_reference_metrics: true
+  reference_metrics:
+    - dockq
+    - tmscore
+
+  unsupervised_metrics:
+    - alphafold_confidence
+    - buried_surface_area
+    - interface_energy_foldx
+    - interface_energy_rosetta
+    - clash_penalty
+    - contact_consistency
+    - pathway_smoothness
+
+  weights:
+    confidence: 1.0
+    buried_area: 0.8
+    contact_consistency: 0.7
+    foldx_energy: 0.6
+    rosetta_energy: 0.6
+    clash: 0.5
+    topology_penalty: 0.5
+    pathway_smoothness: 0.6
+
+external_tools:
+  freesasa_bin: freesasa
+  foldx_bin: foldx
+  rosetta_interface_analyzer: InterfaceAnalyzer.default.linuxgccrelease
+  dockq_bin: DockQ.py
+  tmscore_bin: TMscore
+
+analysis:
+  success_threshold_dockq: 0.23
+  early_steps: 3
+  ablation:
+    - confidence
+    - confidence+energy
+    - confidence+bsa
+    - confidence+bsa+clash
+    - full_pathfold_score
