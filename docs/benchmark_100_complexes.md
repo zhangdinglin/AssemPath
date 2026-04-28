@@ -1,4 +1,4 @@
-# PathFold 100-Complex Benchmark Design
+# AssemPath 100-Complex Benchmark Design
 
 ## Goal
 
@@ -78,7 +78,7 @@ Reference-based:
 
 Unsupervised ranking:
 
-- PathFoldScore
+- AssemPathScore
 - AlphaFold confidence
 - buried surface area
 - interface energy
@@ -99,8 +99,8 @@ Unsupervised ranking:
 
 ## Main paper figures
 
-Figure 1: PathFold workflow and benchmark composition.
-Figure 2: Early PathFoldScore predicts final DockQ.
+Figure 1: AssemPath workflow and benchmark composition.
+Figure 2: Early AssemPathScore predicts final DockQ.
 Figure 3: Scoring ablation.
 Figure 4: Ensemble size vs assembly success.
 Figure 5: Failure-mode heatmap.

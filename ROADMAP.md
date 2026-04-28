@@ -1,4 +1,4 @@
-# PathFold Roadmap
+# AssemPath Roadmap
 
 ## Phase 1 (MVP): Reproducible assembly pipeline
 

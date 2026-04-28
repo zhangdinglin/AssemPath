@@ -5,7 +5,7 @@ labels = [
     "confidence+energy",
     "confidence+BSA",
     "confidence+BSA+clash",
-    "full PathFold"
+    "full AssemPath"
 ]
 
 scores = [0.45, 0.52, 0.55, 0.60, 0.68]  # placeholder

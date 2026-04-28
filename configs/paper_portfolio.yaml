@@ -1,0 +1,235 @@
+project:
+  name: AssemPath
+  root: .
+
+shared_protocol:
+  dataset_anchor: Tier 1/Tier 2 benchmark defined in docs/benchmark_100_complexes.md with metadata intended for benchmarks/complexes.tsv
+  baseline: CombFold
+  variant_policy: Compare baseline CombFold against ensemble size, scoring, and pathway-ranking variants for every paper.
+  output_policy: Write manuscript drafts under papers/ and generated summaries, tables, plots, and logs under results/paper_portfolio/.
+
+outputs:
+  papers_dir: papers
+  results_dir: results/paper_portfolio
+
+papers:
+  - paper_id: paper1_pipeline_benchmark
+    short_name: Paper 1
+    title: "AssemPath: A Reproducible Pipeline for Protein Complex Assembly Benchmarking"
+    theme: Build the shared benchmark, evaluation pipeline, and reporting workflow that every later manuscript in AssemPath will reuse.
+    dataset: Tier 1 MVP benchmark of 10 complexes, scaling to a 30-complex core benchmark before publication.
+    baseline: CombFold
+    config_anchor: configs/advanced_scoring.yaml
+    target_venue: Bioinformatics / Nature Protocols style pipeline paper
+    variants:
+      - CombFold baseline with final-model ranking only
+      - CombFold plus AssemPath composite reranking
+      - CombFold with ensemble sizes 1, 10, and 50
+    source_files:
+      - README.md
+      - ROADMAP.md
+      - docs/benchmark_100_complexes.md
+      - configs/advanced_scoring.yaml
+    keywords:
+      - pipeline
+      - benchmark
+      - DockQ
+      - CombFold
+      - reproducible
+    methods_points:
+      - Define benchmark metadata schema, native references, and evaluation splits for 2-4 chain protein complexes.
+      - Reuse the advanced scoring config as the first reproducible config anchor for the reporting pipeline.
+      - Standardize success metrics including DockQ, TM-score, and early-step score traces.
+    results_points:
+      - Present benchmark composition and per-size success rates for the CombFold baseline.
+      - Show that the reporting pipeline can regenerate summary tables and figures from config-driven runs.
+      - Use the paper as the foundation release that later ensemble and pathway papers cite.
+    figures:
+      - Workflow schematic from ensemble generation to reporting
+      - Benchmark composition by complex size and interface type
+      - Baseline success rate by complex category
+    tables:
+      - Benchmark metadata table
+      - Runtime and reproducibility checklist
+      - Evaluation metrics definition table
+    blockers:
+      - benchmarks/complexes.tsv is referenced by config but not yet instantiated in the repository.
+      - No end-to-end CLI exists yet for sampling, assembly, and evaluation beyond scoring design.
+
+  - paper_id: paper2_ensemble_guided_assembly
+    short_name: Paper 2
+    title: Conformational Ensemble-Guided Protein Complex Assembly
+    theme: Quantify how conformational diversity changes assembly success and interface recovery across small and medium complexes.
+    dataset: Core benchmark of at least 30 complexes, stratified by rigidity and interface type.
+    baseline: CombFold
+    config_anchor: configs/advanced_scoring.yaml
+    target_venue: Structure / PNAS style methods paper
+    variants:
+      - Single-structure CombFold baseline
+      - CombFold with ensemble sizes 5, 10, and 50
+      - Ensemble-aware reranking with contact consistency
+    source_files:
+      - README.md
+      - ROADMAP.md
+      - docs/benchmark_100_complexes.md
+      - docs/advanced_scoring.md
+      - configs/advanced_scoring.yaml
+    keywords:
+      - ensemble
+      - conformation
+      - contact consistency
+      - flexibility
+      - success
+    methods_points:
+      - Generate multiple conformations per chain and propagate them into subcomplex assembly.
+      - Measure ensemble-size effects on assembly success, interface quality, and pathway stability.
+      - Use contact consistency as the bridge between sampling diversity and downstream scoring.
+    results_points:
+      - Compare success rates as a function of ensemble size and complex flexibility label.
+      - Identify complex classes that benefit most from ensemble-aware assembly.
+      - Connect ensemble consistency to early score improvements and final DockQ.
+    figures:
+      - Ensemble size versus success rate
+      - Flexible versus rigid complex gains from ensemble-aware assembly
+      - Contact consistency versus final DockQ
+    tables:
+      - Ensemble size ablation table
+      - Category-specific gain table
+      - Complexes with largest ensemble benefit
+    blockers:
+      - No sampling module is implemented yet under AssemPath/.
+      - The current repository only contains scoring hooks, not ensemble-generation code.
+
+  - paper_id: paper3_pathway_scoring
+    short_name: Paper 3
+    title: "AssemPath: Pathway-Aware Multi-Factor Scoring for Protein Complex Assembly"
+    theme: Turn intermediate assembly states into predictive signals by combining confidence, interface physics, and pathway smoothness.
+    dataset: Core benchmark of at least 30 complexes with early-step and final-state traces.
+    baseline: CombFold
+    config_anchor: configs/advanced_scoring.yaml
+    target_venue: Nature Communications / NAR style computational biology paper
+    variants:
+      - Confidence-only ranking
+      - Confidence plus energy and buried surface area
+      - Full AssemPath composite score with pathway smoothness
+    source_files:
+      - papers/paper3_pathway_scoring_draft.md
+      - docs/advanced_scoring.md
+      - configs/advanced_scoring.yaml
+      - AssemPath/scoring/advanced_scoring.py
+      - AssemPath/scoring/interface_physics.py
+      - AssemPath/scoring/confidence_simple.py
+      - AssemPath/scoring/ml_scoring.py
+      - scripts/plot_scoring_ablation.py
+      - scripts/train_ml_scoring.py
+    keywords:
+      - pathway
+      - score
+      - early-stage
+      - ablation
+      - DockQ
+    methods_points:
+      - Formalize the composite AssemPathScore with confidence, buried surface area, interface energy, clash, and pathway smoothness.
+      - Evaluate how early-step scores correlate with final DockQ and whether they can rerank trajectories.
+      - Compare hand-tuned weights with learned weights from ridge regression.
+    results_points:
+      - Show that early AssemPathScore predicts final DockQ better than single-metric baselines.
+      - Run ablations to isolate the contribution of physics-aware and pathway-aware terms.
+      - Use the current draft as the seed manuscript for a fuller structured paper folder.
+    figures:
+      - Early-step AssemPathScore versus final DockQ
+      - Scoring ablation bar chart
+      - Failure-mode heatmap by score component
+    tables:
+      - Learned weight table
+      - Correlation table for each scoring variant
+      - Failure case examples with score decomposition
+    blockers:
+      - The current scoring code still contains placeholder random feature estimators.
+      - No real results/features.tsv artifact exists yet for ML-based scoring.
+
+  - paper_id: paper4_em_guided_assembly
+    short_name: Paper 4
+    title: "AssemPath-EM: Cryo-EM Guided Assembly Pathway Modeling"
+    theme: Extend assembly-pathway ranking with density-derived constraints so that low-resolution cryo-EM evidence can steer pathway search.
+    dataset: Cryo-EM subset of the benchmark with native structures and matched density maps.
+    baseline: CombFold
+    config_anchor: configs/advanced_scoring.yaml
+    target_venue: Structure / Nature Methods extension paper
+    variants:
+      - CombFold baseline without density
+      - Density-guided pathway reranking
+      - Density plus AssemPath composite score
+    source_files:
+      - README.md
+      - ROADMAP.md
+    keywords:
+      - cryo-EM
+      - density
+      - pathway
+      - refinement
+      - assembly
+    methods_points:
+      - Introduce density overlap or fitting scores as additional pathway-ranking terms.
+      - Benchmark whether density information resolves ambiguous intermediate states.
+      - Reuse the same core benchmark logic so this paper remains comparable to Papers 1-3.
+    results_points:
+      - Compare assembly ranking with and without cryo-EM constraints.
+      - Report when density information rescues trajectories that fail under structure-only scoring.
+      - Position the paper as a forward extension once density-processing utilities are added.
+    figures:
+      - Density-guided reranking workflow
+      - Example trajectory improved by density constraints
+      - Density-fit score versus final DockQ
+    tables:
+      - Cryo-EM benchmark subset summary
+      - Improvement table versus structure-only baseline
+      - Failure cases where density does not help
+    blockers:
+      - No cryo-EM parsing, fitting, or scoring code exists in the current repository.
+      - The repository has only conceptual references to this paper so far.
+
+  - paper_id: paper5_failure_modes
+    short_name: Paper 5
+    title: Failure Modes of AI-Guided Protein Complex Assembly
+    theme: Use the shared benchmark and scoring traces to categorize why assembly trajectories fail and how those failures scale with complexity.
+    dataset: Full benchmark target of 100 complexes, including difficult, flexible, and transient assemblies.
+    baseline: CombFold
+    config_anchor: configs/advanced_scoring.yaml
+    target_venue: Genome Biology / bioRxiv large-scale benchmark paper
+    variants:
+      - CombFold baseline
+      - CombFold plus AssemPath reranking
+      - Ensemble-aware and pathway-aware variants from Papers 2 and 3
+    source_files:
+      - README.md
+      - ROADMAP.md
+      - docs/benchmark_100_complexes.md
+      - docs/advanced_scoring.md
+      - configs/advanced_scoring.yaml
+      - scripts/plot_scoring_ablation.py
+    keywords:
+      - failure
+      - heatmap
+      - runtime
+      - scalability
+      - error propagation
+    methods_points:
+      - Label failure classes by missing interfaces, clashes, incorrect stoichiometry, and pathway collapse.
+      - Stratify error profiles by complex size, flexibility, and interface type.
+      - Reuse ablation outputs to explain which signals fail earliest in bad trajectories.
+    results_points:
+      - Build a failure-mode atlas across the 100-complex benchmark.
+      - Highlight which failure modes are reduced by ensemble-aware or pathway-aware reranking.
+      - Close the paper series with a benchmark-oriented synthesis of the whole platform.
+    figures:
+      - Failure-mode heatmap across benchmark subsets
+      - Runtime and scalability curves
+      - Error propagation across assembly steps
+    tables:
+      - Failure-mode definitions
+      - Success versus failure counts by complex class
+      - Rescue rates from each variant family
+    blockers:
+      - The 100-complex benchmark is only defined at the document level and not yet instantiated.
+      - Runtime/scaling measurements cannot be generated from the current repository state.

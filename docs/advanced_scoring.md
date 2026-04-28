@@ -1,8 +1,8 @@
-# Advanced Scoring Design for PathFold
+# Advanced Scoring Design for AssemPath
 
 ## Goal
 
-PathFold scoring should not only evaluate final models, but also rank intermediate assembly states and predict whether an assembly trajectory is likely to succeed.
+AssemPath scoring should not only evaluate final models, but also rank intermediate assembly states and predict whether an assembly trajectory is likely to succeed.
 
 ## Score components
 
@@ -19,7 +19,7 @@ For each model or intermediate assembly state, compute:
 
 ## Composite score
 
-PathFoldScore =
+AssemPathScore =
     w1 * normalized_interface_confidence
   + w2 * normalized_buried_area
   + w3 * normalized_contact_consistency
@@ -48,8 +48,8 @@ Early-stage composite scores can predict final assembly success.
 - confidence + energy
 - confidence + BSA
 - confidence + BSA + clash
-- full PathFoldScore
+- full AssemPathScore
 
 ## Expected contribution
 
-Compared with pipelines that rank final structures only, PathFold introduces pathway-aware, multi-evidence scoring for interpretable protein complex assembly.
+Compared with pipelines that rank final structures only, AssemPath introduces pathway-aware, multi-evidence scoring for interpretable protein complex assembly.
