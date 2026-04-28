@@ -9,7 +9,7 @@ def normalize(x):
 
 # Core scoring function
 
-def compute_pathfold_score(features, weights=None):
+def compute_assempath_score(features, weights=None):
     """
     features: dict containing
         - confidence
@@ -89,4 +89,4 @@ def score_model(model, ensemble=None, history=None):
         "pathway_smoothness": estimate_pathway_smoothness(history or [])
     }
 
-    return compute_pathfold_score(features)
+    return compute_assempath_score(features)

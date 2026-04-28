@@ -1,7 +1,7 @@
 import numpy as np
 from sklearn.linear_model import Ridge
 
-class PathFoldMLScorer:
+class AssemPathMLScorer:
     def __init__(self):
         self.model = Ridge(alpha=1.0)
         self.trained = False

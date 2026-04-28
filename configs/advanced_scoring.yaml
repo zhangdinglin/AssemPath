@@ -1,5 +1,5 @@
 project:
-  name: PathFold_AdvancedScoring
+  name: AssemPath_AdvancedScoring
   output_dir: results/advanced_scoring
 
 data:
@@ -45,4 +45,4 @@ analysis:
     - confidence+energy
     - confidence+bsa
     - confidence+bsa+clash
-    - full_pathfold_score
+    - full_assempath_score

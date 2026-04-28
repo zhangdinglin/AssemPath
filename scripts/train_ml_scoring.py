@@ -1,5 +1,5 @@
 import pandas as pd
-from pathfold.scoring.ml_scoring import PathFoldMLScorer
+from AssemPath.scoring.ml_scoring import AssemPathMLScorer
 
 # Load feature table
 # expected columns: confidence, bsa, energy, clash, consistency, pathway, dockq
@@ -9,7 +9,7 @@ df = pd.read_csv("results/features.tsv", sep="\t")
 features = df.drop(columns=["dockq"]).to_dict(orient="records")
 targets = df["dockq"].values
 
-model = PathFoldMLScorer()
+model = AssemPathMLScorer()
 model.fit(features, targets)
 
 weights = model.get_weights()
